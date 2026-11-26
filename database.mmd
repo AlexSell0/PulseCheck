@@ -1,0 +1,95 @@
+﻿erDiagram
+    USERS {
+        bigint id PK
+        varchar name
+        varchar email UK
+        varchar password
+        varchar telegram_chat_id "nullable"
+        boolean telegram_enabled "default false"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    MONITORS {
+        bigint id PK
+        bigint user_id FK
+        varchar name
+        varchar url
+        int interval_seconds "60, 300 or 900"
+        int timeout_seconds "1 to 30"
+        smallint expected_status_code "nullable"
+        boolean is_active
+        varchar last_status "pending, up or down"
+        timestamp last_checked_at "nullable"
+        timestamp next_check_at "nullable"
+        int last_response_time_ms "nullable"
+        int consecutive_failures
+        int consecutive_successes
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    MONITOR_CHECKS {
+        bigint id PK
+        bigint monitor_id FK
+        varchar status "up or down"
+        smallint status_code "nullable"
+        int response_time_ms "nullable"
+        varchar error_code "nullable"
+        text error_message "nullable, sanitized"
+        timestamp checked_at
+    }
+
+    INCIDENTS {
+        bigint id PK
+        bigint monitor_id FK
+        varchar status "open or resolved"
+        varchar cause "nullable, sanitized"
+        timestamp started_at
+        timestamp resolved_at "nullable"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    STATUS_PAGES {
+        bigint id PK
+        bigint user_id FK, UK
+        varchar name
+        varchar slug UK
+        text description "nullable"
+        boolean is_public
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    STATUS_PAGE_MONITORS {
+        bigint id PK
+        bigint status_page_id FK
+        bigint monitor_id FK
+        int sort_order
+    }
+
+    NOTIFICATION_LOGS {
+        bigint id PK
+        bigint user_id FK
+        bigint incident_id FK "nullable"
+        varchar channel "telegram"
+        varchar event_type "incident_opened, incident_resolved or test"
+        varchar status "queued, sent or failed"
+        text error_message "nullable, sanitized"
+        timestamp sent_at "nullable"
+        timestamp created_at
+    }
+
+    USERS ||--o{ MONITORS : owns
+    USERS ||--o| STATUS_PAGES : owns
+    USERS ||--o{ NOTIFICATION_LOGS : receives
+    MONITORS ||--o{ MONITOR_CHECKS : has_history
+    MONITORS ||--o{ INCIDENTS : has_incidents
+    STATUS_PAGES ||--o{ STATUS_PAGE_MONITORS : includes
+    MONITORS ||--o{ STATUS_PAGE_MONITORS : appears_on
+    INCIDENTS o|--o{ NOTIFICATION_LOGS : triggers
+
+    %% Unique constraints: status_pages.user_id, status_pages.slug, and (status_page_monitors.status_page_id, status_page_monitors.monitor_id).
+    %% PostgreSQL partial unique index: one open incident per monitor, on incidents(monitor_id) WHERE status = 'open'.
+    %% Suggested indexes: monitors(user_id, is_active), monitors(is_active, next_check_at), monitor_checks(monitor_id, checked_at), incidents(monitor_id, status).
