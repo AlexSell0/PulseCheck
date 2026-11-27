@@ -1,0 +1,10 @@
+{
+    "nav": {
+        "dashboard": "Главная",
+        "settings": "Настройки"
+    },
+    "pulse": {
+        "hello": "Привет, {name}!",
+        "itemsCount": "Записей: {count}"
+    }
+}

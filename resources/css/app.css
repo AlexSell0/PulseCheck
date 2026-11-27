@@ -1,1 +1,11 @@
 @import 'tailwindcss';
+
+@theme {
+    --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+    *, ::after, ::before, ::backdrop {
+        border-color: var(--color-slate-200);
+    }
+}

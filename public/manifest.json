@@ -1,0 +1,11 @@
+{
+  "name": "PulseCheck",
+  "short_name": "PulseCheck",
+  "description": "Мониторинг доступности сайтов и API",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5"
+}
