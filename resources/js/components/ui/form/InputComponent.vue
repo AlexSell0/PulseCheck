@@ -63,7 +63,7 @@ function onChange(event: Event) {
                @change="onChange"/>
 
         <div class="text-red-700 text-sm mt-2" v-if="props.errors && props.errors[props.errorName]">
-            {{ props.errors[props.errorName] }}
+            {{ props.errors[props.errorName][0] }}
         </div>
     </div>
 </template>
