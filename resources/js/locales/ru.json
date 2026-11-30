@@ -1,7 +1,9 @@
 {
     "project": {
         "name": "PulseCheck",
-        "character": "P"
+        "character": "P",
+        "logout": "Выйти",
+        "workspace": "Рабочая область"
     },
     "nav": {
         "dashboard": "Панель управления",
@@ -10,9 +12,6 @@
         "status-pages": "Страницы статуса",
         "monitor-details": "Подробности монитора",
         "settings": "Настройки"
-    },
-    "workspace": {
-        "name": "Рабочая область"
     },
     "page": {
         "authLayout": {

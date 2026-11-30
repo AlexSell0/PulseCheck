@@ -2,6 +2,7 @@
 import {ref} from "vue";
 import NavLinkComponent from "@/components/layout/NavLinkComponent.vue";
 import { t } from '@/plugins/i18n'
+import UserDropdown from "@/components/layout/UserDropdown.vue";
 
 const links = ref([
     {
@@ -41,11 +42,13 @@ const links = ref([
         title: "public-status",
     },
 ])
+
+
 </script>
 
 <template>
     <aside class="fixed inset-y-0 left-0 hidden w-64 border-r bg-white p-5 lg:flex lg:flex-col">
-        <router-link :to="{name: 'settings'}" class="mb-9 flex items-center gap-3">
+        <router-link to="/" class="mb-9 flex items-center gap-3">
             <span class="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-xl font-bold text-white">P</span>
             <span>
                 <b class="block text-lg">PulseCheck</b>
@@ -68,10 +71,7 @@ const links = ref([
             <p class="mt-2 text-slate-500">Автоматические проверки включены.</p>
         </div>
 
-        <div class="mt-5 border-t pt-4 text-sm">
-            <b>Alex Morgan</b>
-            <p class="text-xs text-slate-400">Демо-аккаунт</p>
-        </div>
+        <UserDropdown/>
     </aside>
 </template>
 

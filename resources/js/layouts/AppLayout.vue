@@ -1,30 +1,32 @@
 <script setup lang="ts">
 import SidebarComponent from "@/components/layout/SidebarComponent.vue";
+import { t } from "@/plugins/i18n";
+import UserBadge from "@/components/layout/UserBadge.vue";
+import {useUser} from "@/composables/useUser";
 
 defineProps<{
-    title?: string,
+    title?: string;
 }>();
+
+const { userName } = useUser();
 </script>
 
 <template>
-    <SidebarComponent/>
+    <SidebarComponent />
     <div class="lg:pl-64">
         <header
             class="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b bg-white/95 px-5 backdrop-blur"
         >
             <div>
                 <p class="text-xs text-slate-400">
-                    Рабочая область / {{ title }}
+                    {{ t("project.workspace") }} / {{ title }}
                 </p>
                 <h1 class="font-bold">{{ title }}</h1>
             </div>
-            <span
-                class="rounded-full bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700"
-            >AM</span
-            >
+            <UserBadge :userName="userName" />
         </header>
         <main class="mx-auto max-w-[1440px] p-5 md:p-8">
-            <slot name="default"/>
+            <slot name="default" />
         </main>
     </div>
     <div
@@ -33,6 +35,4 @@ defineProps<{
     ></div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>
